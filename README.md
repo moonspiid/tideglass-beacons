@@ -1,6 +1,8 @@
 # TIDEGLASS — The Beacon Cartographer
 
-[![make.fun](https://img.shields.io/badge/make.fun-best%20open%20world%20game-ffb347)](https://make.fun/bounty/best-open-world-game-20261224-0000)
+[![make.fun badge](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000)
+[![make.fun rank](https://make.fun/badge/best-open-world-game-20261224-0000/moonspiid/tideglass-beacons/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000)
+[![make.fun reward](https://make.fun/badge/best-open-world-game-20261224-0000/moonspiid/tideglass-beacons/reward.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000)
 
 An original offline open-world exploration game for desktop browsers. Six islands, nine stone causeways, five dark Tide Beacons and twelve recoverable tide shards form a compact world you can cross on foot or aboard a hover-skiff.
 
