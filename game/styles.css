@@ -1,0 +1,54 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0c2b3a; font-family: "Trebuchet MS", "DejaVu Sans", sans-serif; color: #fff8e6; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#hud { position: absolute; inset: 0; pointer-events: none; }
+.card { background: rgba(9, 31, 44, 0.82); border: 2px solid rgba(255, 196, 108, 0.72); border-radius: 8px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35); }
+#panel-left { position: absolute; top: 14px; left: 14px; width: 322px; padding: 10px 13px; }
+.brand { font-size: 21px; font-weight: 800; letter-spacing: 2.5px; color: #ffd98a; }
+.brand span { display: block; font-size: 10px; letter-spacing: 2.2px; color: #9fe8f0; font-weight: 700; margin-top: 1px; }
+.objective { margin-top: 7px; font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #cfeff3; border-top: 1px solid rgba(255, 220, 150, 0.35); padding-top: 6px; }
+.objective b { float: right; color: #ffd166; font-size: 15px; }
+.target { margin-top: 4px; font-size: 12px; color: #fff8e6; }
+.target b { color: #7df6ff; }
+.target em { float: right; font-style: normal; color: #ffb347; font-weight: 700; }
+.checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; margin-top: 6px; font-size: 11px; font-weight: 700; }
+.chip { color: #9fb8c2; }
+.chip.lit { color: #7df6ff; }
+.chip::before { content: "◇ "; color: #ffb347; }
+.chip.lit::before { content: "◆ "; color: #7df6ff; }
+.shards { margin-top: 6px; font-size: 11px; letter-spacing: 1px; color: #a9dce5; border-top: 1px solid rgba(255, 220, 150, 0.25); padding-top: 4px; }
+.shards b { float: right; color: #7df6ff; }
+#compass { position: absolute; top: 14px; right: 14px; padding: 8px 14px; text-align: right; }
+.compass-title { font-size: 10px; letter-spacing: 2px; color: #9fe8f0; margin-right: 10px; }
+#compass-text { font-size: 20px; font-weight: 800; color: #ffd166; letter-spacing: 1px; }
+.compass-sub { display: block; font-size: 10px; letter-spacing: 1.4px; color: #c8e7ec; margin-top: 2px; }
+#toast { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); padding: 8px 22px; font-size: 16px; font-weight: 800; letter-spacing: 1px; color: #0b2532; background: #ffd166; border-radius: 6px; opacity: 0; transition: opacity 0.25s; }
+#toast.show { opacity: 1; }
+#prompt { position: absolute; bottom: 66px; left: 50%; transform: translateX(-50%); padding: 9px 26px; font-size: 18px; font-weight: 800; letter-spacing: 1.2px; color: #0a2633; background: #7df6ff; border: 2px solid #fff8e6; border-radius: 7px; display: none; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45); }
+#prompt.show { display: block; }
+#controls { position: absolute; bottom: 14px; left: 14px; padding: 7px 12px; }
+.mode { font-size: 15px; font-weight: 800; color: #ffd166; letter-spacing: 1.5px; }
+.keys { font-size: 10px; letter-spacing: 0.8px; color: #d7eff2; margin-top: 2px; }
+#minimap-wrap { position: absolute; bottom: 14px; right: 14px; padding: 5px; text-align: center; }
+#minimap { display: block; width: 136px; height: 136px; border-radius: 4px; }
+.map-label { font-size: 10px; font-weight: 800; letter-spacing: 1.4px; color: #ffd166; margin-top: 3px; }
+#map-overlay { position: absolute; inset: 0; background: rgba(5, 19, 28, 0.72); display: flex; align-items: center; justify-content: center; }
+#map-overlay.hidden { display: none; }
+#map-card { display: flex; gap: 18px; background: #0d2d3e; border: 3px solid #ffc46c; border-radius: 10px; padding: 14px 18px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55); }
+.map-heading { font-size: 16px; font-weight: 800; letter-spacing: 2px; color: #ffd166; margin-bottom: 6px; }
+.map-heading span { font-size: 10px; color: #9fe8f0; margin-left: 8px; }
+#fullmap { display: block; border-radius: 4px; }
+.map-right { width: 436px; padding: 4px 0; }
+.quest-eyebrow { font-size: 11px; letter-spacing: 2px; color: #7df6ff; font-weight: 800; }
+.quest-title { font-size: 23px; line-height: 1.1; font-weight: 800; color: #ffd166; margin-top: 4px; }
+.quest-brief { font-size: 13px; line-height: 1.4; color: #e0f1f2; margin-top: 8px; }
+.map-checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; margin-top: 10px; font-size: 12px; font-weight: 700; }
+.map-checklist .chip { font-size: 12px; }
+.legend { margin-top: 12px; border-top: 1px solid rgba(255, 210, 140, 0.4); padding-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; font-size: 11px; color: #d3eef1; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -2px; margin-right: 6px; }
+.swatch.route { background: #ffb347; }
+.swatch.lit { background: #6ef7c8; }
+.swatch.dark { background: #253845; border: 2px solid #ffb347; }
+.swatch.shard { background: #7df6ff; }
+.swatch.you { background: #ff5d42; border: 1px solid #fff; }
+.map-foot { margin-top: 10px; font-size: 10px; letter-spacing: 0.8px; color: #9fe8f0; border-top: 1px solid rgba(255, 210, 140, 0.3); padding-top: 6px; }
