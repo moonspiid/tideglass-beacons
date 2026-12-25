@@ -38,23 +38,23 @@ export function applyShot(index, world, player, quest) {
   if (q === 1) {
     setOnFoot(player, 44, -6, 0);
     player.setCamera({ x: 92, y: 42, z: 66 }, { x: 34, y: 18, z: -52 });
-    return { map: false, prompt: 'E · LIGHT HARBOR LIGHTHOUSE', time: 3.2, camPos: { x: 66, y: 44, z: 28 }, camTarget: { x: 36, y: 33, z: -52 } };
+    return { map: false, prompt: 'E · LIGHT HARBOR LIGHTHOUSE', time: 3.2, camPos: { x: 78, y: 56, z: 44 }, camTarget: { x: 38, y: 26, z: -52 } };
   }
   if (q === 2) {
     setOnFoot(player, 44, -6, 0);
     light('harbor-light', world, quest);
     for (const i of [0, 1, 2, 3]) quest.shardsTaken.add(i);
     player.setCamera({ x: 92, y: 42, z: 66 }, { x: 34, y: 18, z: -52 });
-    return { map: true, prompt: null, time: 6.4, camPos: { x: 66, y: 44, z: 28 }, camTarget: { x: 36, y: 33, z: -52 } };
+    return { map: true, prompt: null, time: 6.4, camPos: { x: 78, y: 56, z: 44 }, camTarget: { x: 38, y: 26, z: -52 } };
   }
   if (q === 3) {
     setOnFoot(player, -282, -198, 0.35);
     light('harbor-light', world, quest);
     for (const i of [0, 1, 4, 7]) quest.shardsTaken.add(i);
     player.setCamera({ x: -244, y: 34, z: -132 }, { x: -292, y: 24, z: -214 });
-    return { map: false, prompt: 'E · LIGHT LANTERN CRYSTAL SPIRE', time: 9.1, camPos: { x: -250, y: 66, z: -152 }, camTarget: { x: -290, y: 48, z: -214 } };
+    return { map: false, prompt: 'E · LIGHT LANTERN CRYSTAL SPIRE', time: 9.1, camPos: { x: -262, y: 52, z: -162 }, camTarget: { x: -292, y: 46, z: -214 } };
   }
-  setMounted(player, 122, -88, 2.37);
+  setMounted(player, 140, -110, 2.37);
   light('harbor-light', world, quest);
   light('lantern-spire', world, quest);
   light('sky-observatory', world, quest);
@@ -63,7 +63,7 @@ export function applyShot(index, world, player, quest) {
   world.skiff.position.set(player.state.x, gy, player.state.z);
   world.skiff.rotation.y = player.state.yaw;
   player.setCamera({ x: 78, y: 44, z: -18 }, { x: 245, y: 18, z: -225 });
-  return { map: false, prompt: null, time: 12.7, camPos: { x: 94, y: 26, z: -48 }, camTarget: { x: 240, y: 44, z: -215 } };
+  return { map: false, prompt: null, time: 12.7, camPos: { x: 108, y: 13, z: -95 }, camTarget: { x: 220, y: 16, z: -195 } };
 }
 
 function light(id, world, quest) {

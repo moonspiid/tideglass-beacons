@@ -1,7 +1,7 @@
 // Original landmarks: five Tide Beacons, coastal villages, wind-pines, boulders and route cairns.
 import * as THREE from '../vendor/three.module.min.js';
-import { BEACONS, ROUTE, PALETTE, ISLANDS } from './config.js';
-import { heightAt, slopeAt } from './terrain.js';
+import { BEACONS, ROUTE, PALETTE } from './config.js';
+import { heightAt, slopeAt, distanceToCauseway } from './terrain.js';
 import { mulberry32 } from './random.js';
 
 const M = {
@@ -208,6 +208,20 @@ function buildVillages(group) {
   }
 }
 
+function distanceToRoute(x, z) {
+  let best = 1e9;
+  for (let i = 0; i < ROUTE.length - 1; i++) {
+    const a = ROUTE[i];
+    const b = ROUTE[i + 1];
+    const vx = b.x - a.x;
+    const vz = b.z - a.z;
+    const t = Math.max(0, Math.min(1, ((x - a.x) * vx + (z - a.z) * vz) / (vx * vx + vz * vz)));
+    const d = Math.hypot(x - (a.x + vx * t), z - (a.z + vz * t));
+    if (d < best) best = d;
+  }
+  return best;
+}
+
 function buildVegetation(group) {
   const rand = mulberry32(WORLD_SEED_VEG);
   const trunks = [];
@@ -219,8 +233,9 @@ function buildVegetation(group) {
     const h = heightAt(x, z);
     const s = slopeAt(x, z);
     if (h < 3 || h > 46 || s > 0.55) continue;
-    const nearBeacon = BEACONS.some((b) => Math.hypot(b.x - x, b.z - z) < 26);
-    if (nearBeacon) continue;
+    const nearBeacon = BEACONS.some((b) => Math.hypot(b.x - x, b.z - z) < 38);
+    const nearVantage = PHOTO_VANTAGES.some(([vx, vz]) => Math.hypot(x - vx, z - vz) < 52);
+    if (nearBeacon || nearVantage || distanceToRoute(x, z) < 24 || distanceToCauseway(x, z) < 20) continue;
     if (rand() < 0.55) trunks.push({ x, y: h, z, scale: 0.8 + rand() * 0.8 });
     else rocks.push({ x, y: h, z, scale: 1.2 + rand() * 2.6, rot: rand() * 6 });
   }
@@ -251,6 +266,7 @@ function buildVegetation(group) {
   group.add(trunkMesh, crownMesh, rockMesh);
 }
 const WORLD_SEED_VEG = 918273 + 31;
+const PHOTO_VANTAGES = [[78, 44], [-262, -162], [108, -78]];
 
 function buildRouteCairns(group) {
   const stoneMat = M.stone;

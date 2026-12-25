@@ -76,6 +76,7 @@ export function buildSkiff() {
   sailShape.setAttribute('position', new THREE.Float32BufferAttribute([0, 10.6, -0.6, 0, 2.2, -0.6, 0, 2.4, 5.3], 3));
   sailShape.computeVertexNormals();
   const sail = new THREE.Mesh(sailShape, MAT.sail);
+  sail.rotation.y = 0.42;
   root.add(sail);
   const keel = new THREE.Mesh(new THREE.TorusGeometry(2.4, 0.28, 8, 18), MAT.glow);
   keel.rotation.x = Math.PI / 2;

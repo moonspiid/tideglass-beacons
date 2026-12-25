@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TIDEGLASS — The Beacon Cartographer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="hud">
+    <div id="panel-left" class="card">
+      <div class="brand">TIDEGLASS <span>THE BEACON CARTOGRAPHER</span></div>
+      <div class="objective">FIVE TIDE BEACONS <b id="count">0 / 5</b></div>
+      <div class="target">NEXT: <b id="target-name">Harbor Lighthouse</b> <em id="target-dist">0 m</em></div>
+      <div id="checklist" class="checklist"></div>
+      <div class="shards">TIDE SHARDS <b id="shard-count">0 / 12</b></div>
+    </div>
+
+    <div id="compass" class="card">
+      <span class="compass-title">HEADING</span>
+      <span id="compass-text">N 000°</span>
+      <span class="compass-sub">SHATTERED COAST · 6 ISLANDS</span>
+    </div>
+
+    <div id="toast"></div>
+    <div id="prompt"></div>
+
+    <div id="controls" class="card">
+      <div id="mode" class="mode">ON FOOT</div>
+      <div class="keys">WASD MOVE · SHIFT BOOST · V SKIFF · E INTERACT · M CHART · DRAG LOOK</div>
+    </div>
+
+    <div id="minimap-wrap" class="card">
+      <canvas id="minimap" width="144" height="144"></canvas>
+      <div class="map-label">M · FULL CHART</div>
+    </div>
+
+    <div id="map-overlay" class="hidden">
+      <div id="map-card">
+        <div class="map-left">
+          <div class="map-heading">CARTOGRAPHER'S CHART <span>SHATTERED COAST · 1:6000</span></div>
+          <canvas id="fullmap" width="408" height="408"></canvas>
+        </div>
+        <div class="map-right">
+          <div class="quest-eyebrow">CURRENT TASK</div>
+          <div class="quest-title">RELIGHT THE FIVE TIDE BEACONS</div>
+          <p class="quest-brief">Six islands, nine stone causeways, five dark beacon towers. Follow the amber cairn route, wake each lantern and recover twelve tide shards.</p>
+          <div id="map-checklist" class="map-checklist"></div>
+          <div class="legend">
+            <div><span class="swatch route"></span> Amber route / cairns</div>
+            <div><span class="swatch lit"></span> Lit beacon</div>
+            <div><span class="swatch dark"></span> Dark beacon</div>
+            <div><span class="swatch shard"></span> Tide shard</div>
+            <div><span class="swatch you"></span> Your position</div>
+          </div>
+          <div class="map-foot">PRESS M TO CLOSE · CROSS BY FOOT ON CAUSEWAYS OR BOARD THE SKIFF WITH V</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

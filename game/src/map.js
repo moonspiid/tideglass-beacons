@@ -179,23 +179,6 @@ export function drawFullMap(canvas, state, player, shards) {
   }
   drawBeacons(ctx, mapSize, state, true);
   drawPlayer(ctx, mapSize, player, true);
-  // Island names
-  ctx.font = 'bold 12px "Trebuchet MS", sans-serif';
-  ctx.textAlign = 'center';
-  for (const [name, x, z] of [
-    ['HARBOR ISLE', -78, 122],
-    ['LANTERN ISLE', -340, -145],
-    ['EMBER ISLE', 335, -150],
-    ['SKY ISLE', -330, 330],
-    ['TEMPLE ISLE', 340, 315],
-    ['CRYSTAL ISLE', 90, -345],
-  ]) {
-    const { u, v } = worldToMap(x, z, mapSize);
-    ctx.fillStyle = 'rgba(10,32,44,0.75)';
-    ctx.fillText(name, u + 1, v + 1);
-    ctx.fillStyle = '#fff6dc';
-    ctx.fillText(name, u, v);
-  }
   // Compass rose
   const cx = mapSize - 36;
   const cy = 36;

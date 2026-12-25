@@ -78,7 +78,9 @@ try {
   await send('Log.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 480, deviceScaleFactor: 1, mobile: false });
 
+  const only = Number(process.env.SHOT_ONLY ?? 0);
   for (let i = 1; i <= Number(process.env.SHOTS ?? 4); i++) {
+    if (only && i !== only) continue;
     const url = `http://127.0.0.1:${port}/?shot=${i}`;
     await send('Page.navigate', { url });
     let ready = false;
