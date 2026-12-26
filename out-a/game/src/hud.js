@@ -46,7 +46,7 @@ export function createHud(world) {
     const target = routeTarget(state, player.x, player.z);
     dom.targetName.textContent = target.name.toUpperCase();
     dom.targetDist.textContent = `${Math.round(target.distance)} m`;
-    dom.mode.textContent = player.mounted ? 'HOVER-SKIFF · V TO DISEMBARK' : 'ON FOOT · V TO BOARD SKIFF';
+    dom.mode.textContent = (player.mounted ? `HOVER-SKIFF ${Math.round(Math.abs(player.speed) * 1.7)} KN · V DISEMBARK` : 'ON FOOT · V BOARD SKIFF') + ` · ${world.timeOfDay}`;
     const deg = ((Math.round((player.yaw * 180) / Math.PI) % 360) + 360) % 360;
     const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
     dom.compass.textContent = `${dirs[Math.round(deg / 45) % 8]} ${String(deg).padStart(3, '0')}°`;

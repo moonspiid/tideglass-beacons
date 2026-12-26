@@ -77,7 +77,12 @@ try {
   const mapOpen = await evalJs('!document.getElementById("map-overlay").classList.contains("hidden")');
   if (!mapOpen) throw new Error('M did not open the chart');
 
-  console.log(`PASS: movement ${Math.hypot(moved.x - start.x, moved.z - start.z).toFixed(1)}u, skiff toggle, beacon lit ${lit}/5, chart open, console errors ${errors.length}`);
+  await key('keyDown', 'KeyT', 't'); await key('keyUp', 'KeyT', 't');
+  await sleep(1400);
+  const sky = await evalJs('document.getElementById("mode").textContent');
+  if (!sky.includes('DAWN')) throw new Error('T did not cycle time of day: ' + sky + ' errors=' + errors.join(' | '));
+
+  console.log(`PASS: movement ${Math.hypot(moved.x - start.x, moved.z - start.z).toFixed(1)}u, skiff toggle, beacon lit ${lit}/5, chart open, sky cycle, console errors ${errors.length}`);
   if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; }
 } finally {
   if (ws) ws.close();

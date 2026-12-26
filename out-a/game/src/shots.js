@@ -55,7 +55,7 @@ export function applyShot(index, world, player, quest) {
     for (const i of [0, 1, 4, 7, 10, 12, 18, 21]) quest.shardsTaken.add(i);
     for (const lm of LANDMARKS.slice(0, 12)) quest.discovered.add(lm.id);
     player.setCamera({ x: -244, y: 34, z: -132 }, { x: -292, y: 24, z: -214 });
-    return { map: false, prompt: 'E · LIGHT LANTERN CRYSTAL SPIRE', time: 9.1, camPos: { x: -250, y: 58, z: -152 }, camTarget: { x: -292, y: 46, z: -214 } };
+    return { map: false, prompt: 'E · LIGHT LANTERN CRYSTAL SPIRE', time: 9.1, camPos: { x: -250, y: 58, z: -152 }, camTarget: { x: -292, y: 54, z: -214 } };
   }
   setMounted(player, 140, -110, 2.37);
   light('harbor-light', world, quest);

@@ -73,6 +73,30 @@ function colorForHeight(h, slope, x, z) {
   return c;
 }
 
+function makeGroundTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, 256, 256);
+  const rand = mulberry32(WORLD.seed + 512);
+  for (let i = 0; i < 2200; i++) {
+    const x = rand() * 256;
+    const y = rand() * 256;
+    const r = 1 + rand() * 5;
+    ctx.fillStyle = rand() < 0.5 ? 'rgba(70,55,40,0.08)' : 'rgba(255,248,225,0.10)';
+    ctx.beginPath();
+    ctx.ellipse(x, y, r * 1.6, r * 0.5, rand() * 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(38, 38);
+  return tex;
+}
+
 export function buildTerrain() {
   const N = WORLD.grid;
   const step = WORLD.size / N;
@@ -92,7 +116,7 @@ export function buildTerrain() {
   }
   geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   geo.computeVertexNormals();
-  const mat = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
+  const mat = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, map: makeGroundTexture() });
   const mesh = new THREE.Mesh(geo, mat);
   mesh.receiveShadow = true;
   mesh.name = 'IslandTerrain';

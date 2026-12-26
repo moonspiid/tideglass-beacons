@@ -13,6 +13,7 @@ export function createInput(canvas, player, hud, actions) {
     if (e.code === 'KeyM') hud.toggleMap();
     if (e.code === 'KeyE') actions.interact();
     if (e.code === 'KeyR') actions.reset();
+    if (e.code === 'KeyT') actions.cycleTime();
   });
   window.addEventListener('keyup', (e) => {
     keys[e.code] = false;

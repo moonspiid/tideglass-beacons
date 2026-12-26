@@ -174,6 +174,7 @@ export function buildLandmarks() {
   buildRouteCairns(group);
   buildRouteRibbon(group);
   buildShoreFoam(group);
+  buildLandmarkLabels(group);
   return { group, beacons, animated };
 }
 
@@ -478,5 +479,44 @@ export function updateLandmarks(beacons, animated, t) {
       a.rotation.y = t * 1.4;
       a.position.y = 14 + Math.sin(t * 2) * 0.7;
     }
+  }
+}
+
+function makeLabelSprite(text, major, lit) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 384;
+  canvas.height = 80;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = 'rgba(8, 30, 43, 0.82)';
+  ctx.fillRect(4, 8, 376, 64);
+  ctx.strokeStyle = major ? '#ffd166' : '#7df6ff';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(4, 8, 376, 64);
+  ctx.font = `bold ${major ? 34 : 30}px "Trebuchet MS", sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = major ? (lit ? '#7df6ff' : '#ffe4a3') : '#e8fbff';
+  ctx.fillText(text, 192, 41);
+  const tex = new THREE.CanvasTexture(canvas);
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+  const sprite = new THREE.Sprite(mat);
+  sprite.scale.set(major ? 30 : 17, major ? 6.2 : 3.6, 1);
+  sprite.renderOrder = 10;
+  return sprite;
+}
+
+function buildLandmarkLabels(group) {
+  for (const b of BEACONS) {
+    const label = makeLabelSprite(b.label, true, false);
+    label.position.set(0, b.kind === 'spire' ? 42 : 48, 0);
+    label.userData.beaconId = b.id;
+    group.getObjectByName('Beacon_' + b.id)?.add(label);
+  }
+  for (const lm of LANDMARKS) {
+    const h = heightAt(lm.x, lm.z);
+    if (h < 1.2) continue;
+    const label = makeLabelSprite(lm.name.toUpperCase(), false, false);
+    label.position.set(lm.x, h + 21, lm.z);
+    group.add(label);
   }
 }
