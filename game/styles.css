@@ -3,9 +3,10 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0c2b3a; f
 #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #hud { position: absolute; inset: 0; pointer-events: none; }
 .card { background: rgba(9, 31, 44, 0.82); border: 2px solid rgba(255, 196, 108, 0.72); border-radius: 8px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35); }
-#panel-left { position: absolute; top: 14px; left: 14px; width: 322px; padding: 10px 13px; }
+#panel-left { position: absolute; top: 14px; left: 14px; width: 336px; padding: 10px 13px; }
 .brand { font-size: 21px; font-weight: 800; letter-spacing: 2.5px; color: #ffd98a; }
 .brand span { display: block; font-size: 10px; letter-spacing: 2.2px; color: #9fe8f0; font-weight: 700; margin-top: 1px; }
+.subline { font-size: 9px; letter-spacing: 0.9px; color: #ffe29c; font-weight: 700; margin-top: 2px; }
 .objective { margin-top: 7px; font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #cfeff3; border-top: 1px solid rgba(255, 220, 150, 0.35); padding-top: 6px; }
 .objective b { float: right; color: #ffd166; font-size: 15px; }
 .target { margin-top: 4px; font-size: 12px; color: #fff8e6; }
@@ -17,7 +18,8 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0c2b3a; f
 .chip::before { content: "◇ "; color: #ffb347; }
 .chip.lit::before { content: "◆ "; color: #7df6ff; }
 .shards { margin-top: 6px; font-size: 11px; letter-spacing: 1px; color: #a9dce5; border-top: 1px solid rgba(255, 220, 150, 0.25); padding-top: 4px; }
-.shards b { float: right; color: #7df6ff; }
+.shards { display: flex; justify-content: space-between; }
+.shards b { color: #7df6ff; margin-left: 4px; }
 #compass { position: absolute; top: 14px; right: 14px; padding: 8px 14px; text-align: right; }
 .compass-title { font-size: 10px; letter-spacing: 2px; color: #9fe8f0; margin-right: 10px; }
 #compass-text { font-size: 20px; font-weight: 800; color: #ffd166; letter-spacing: 1px; }
@@ -51,4 +53,5 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0c2b3a; f
 .swatch.dark { background: #253845; border: 2px solid #ffb347; }
 .swatch.shard { background: #7df6ff; }
 .swatch.you { background: #ff5d42; border: 1px solid #fff; }
+.swatch.poi { background: #ffeed0; border: 1px solid #173b4d; }
 .map-foot { margin-top: 10px; font-size: 10px; letter-spacing: 0.8px; color: #9fe8f0; border-top: 1px solid rgba(255, 210, 140, 0.3); padding-top: 6px; }

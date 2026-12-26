@@ -1,5 +1,5 @@
 // Exact cartographic renderer: the drawn map uses the same heightAt as the 3D terrain.
-import { WORLD, ISLANDS, CAUSEWAYS, BEACONS, ROUTE, PALETTE } from './config.js';
+import { WORLD, ISLANDS, CAUSEWAYS, BEACONS, LANDMARKS, REGIONS, ROUTE } from './config.js';
 import { heightAt } from './terrain.js';
 
 function hex(n) {
@@ -115,6 +115,31 @@ function drawBeacons(ctx, size, state, big) {
   }
 }
 
+function drawSecondaryLandmarks(ctx, size, state, big) {
+  for (const lm of LANDMARKS) {
+    const { u, v } = worldToMap(lm.x, lm.z, size);
+    const seen = state.discovered.has(lm.id);
+    const r = big ? 3.4 : 1.6;
+    ctx.fillStyle = seen ? '#7df6ff' : '#ffeed0';
+    ctx.fillRect(u - r, v - r, r * 2, r * 2);
+    ctx.strokeStyle = '#173b4d';
+    ctx.lineWidth = big ? 1 : 0.6;
+    ctx.strokeRect(u - r, v - r, r * 2, r * 2);
+  }
+}
+
+function drawRegions(ctx, size) {
+  ctx.font = 'bold 11px "Trebuchet MS", sans-serif';
+  ctx.textAlign = 'center';
+  for (const reg of REGIONS) {
+    const { u, v } = worldToMap(reg.x, reg.z, size);
+    ctx.fillStyle = 'rgba(7, 28, 38, 0.85)';
+    ctx.fillText(reg.name, u + 1, v + 1);
+    ctx.fillStyle = '#ffe29c';
+    ctx.fillText(reg.name, u, v);
+  }
+}
+
 function drawPlayer(ctx, size, player, big) {
   const { u, v } = worldToMap(player.x, player.z, size);
   const r = big ? 11 : 6;
@@ -148,6 +173,7 @@ export function drawMinimap(canvas, state, player, shards) {
     ctx.fillStyle = '#7df6ff';
     ctx.fillRect(u - 1.5, v - 1.5, 3, 3);
   }
+  drawSecondaryLandmarks(ctx, size, state, false);
   drawBeacons(ctx, size, state, false);
   drawPlayer(ctx, size, player, false);
   ctx.strokeStyle = 'rgba(255,255,255,0.85)';
@@ -177,8 +203,24 @@ export function drawFullMap(canvas, state, player, shards) {
     ctx.arc(u, v, 2.5, 0, Math.PI * 2);
     ctx.fill();
   }
+  // Chart grid and scale bar
+  ctx.strokeStyle = 'rgba(255, 236, 190, 0.14)';
+  ctx.lineWidth = 1;
+  for (let g = 1; g < 6; g++) {
+    const p = (mapSize * g) / 6;
+    ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, mapSize); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(mapSize, p); ctx.stroke();
+  }
+  drawRegions(ctx, mapSize);
+  drawSecondaryLandmarks(ctx, mapSize, state, true);
   drawBeacons(ctx, mapSize, state, true);
   drawPlayer(ctx, mapSize, player, true);
+  ctx.strokeStyle = '#ffe29c';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(14, mapSize - 16); ctx.lineTo(94, mapSize - 16); ctx.stroke();
+  ctx.font = 'bold 10px "Trebuchet MS", sans-serif';
+  ctx.fillStyle = '#ffe29c';
+  ctx.fillText('250 m', 54, mapSize - 21);
   // Compass rose
   const cx = mapSize - 36;
   const cy = 36;

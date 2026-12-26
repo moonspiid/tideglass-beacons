@@ -3,7 +3,7 @@ import * as THREE from '../vendor/three.module.min.js';
 import { WORLD, START } from './config.js';
 import { createWorld } from './world.js';
 import { createPlayer } from './player.js';
-import { createQuestState, lightBeacon, collectNearbyShards, litCount, questHeader } from './tasks.js';
+import { createQuestState, lightBeacon, collectNearbyShards, discoverNearbyLandmarks, litCount, questHeader } from './tasks.js';
 import { createHud } from './hud.js';
 import { createInput } from './input.js';
 import { createAudio } from './audio.js';
@@ -97,10 +97,12 @@ function frame(now) {
     const found = collectNearbyShards(quest, world.shards, player.state.x, player.state.z);
     if (found.length > 0) {
       audio.shardChime();
-      hud.toast(`TIDE SHARD RECOVERED  ${quest.shardsTaken.size} / 12`, 2.4);
+      hud.toast(`TIDE SHARD RECOVERED  ${quest.shardsTaken.size} / ${world.shards.length}`, 2.4);
     }
+    const seen = discoverNearbyLandmarks(quest, player.state.x, player.state.z);
+    if (seen.length > 0) hud.toast(`LANDMARK DISCOVERED: ${seen[seen.length - 1].name.toUpperCase()}  (${quest.discovered.size} / 28)`, 3);
   }
-  world.update(t, dt, quest);
+  world.update(t, dt, quest, player.state);
   if (shot) player.setCamera(shot.camPos, shot.camTarget);
   hud.update(dt, quest, player.state, world.shards, nearestBeacon());
   if (shot?.prompt) {
