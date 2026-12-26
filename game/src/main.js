@@ -12,6 +12,8 @@ import { applyShot } from './shots.js';
 const canvas = document.getElementById('view');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.setSize(window.innerWidth, window.innerHeight, false);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.12;
@@ -65,6 +67,12 @@ const actions = {
     audio.start();
     player.toggleMount();
     audio.shardChime();
+  },
+  cycleTime() {
+    const modes = ['GOLDEN HOUR', 'DAWN', 'DUSK', 'STARLIGHT'];
+    const next = modes[(modes.indexOf(world.timeOfDay) + 1) % modes.length];
+    world.setTimeOfDay(next);
+    hud.toast(`SKY: ${next}`, 2.2);
   },
   interact,
   reset() {
