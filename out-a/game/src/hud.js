@@ -1,6 +1,6 @@
 // HUD updates: beacon checklist, compass, interaction prompt, notifications and chart drawing.
-import { BEACONS } from './config.js';
-import { litCount, nearestUnlitBeacon, routeTarget } from './tasks.js';
+import { BEACONS, LANDMARKS } from './config.js';
+import { litCount, routeTarget, ALL_LANDMARKS } from './tasks.js';
 import { drawMinimap, drawFullMap } from './map.js';
 
 export function createHud(world) {
@@ -12,6 +12,7 @@ export function createHud(world) {
     checklist: el('checklist'),
     mapChecklist: el('map-checklist'),
     shardCount: el('shard-count'),
+    landmarkCount: el('landmark-count'),
     compass: el('compass-text'),
     mode: el('mode'),
     prompt: el('prompt'),
@@ -41,6 +42,7 @@ export function createHud(world) {
     const n = litCount(state);
     dom.count.textContent = `${n} / ${BEACONS.length}`;
     dom.shardCount.textContent = `${state.shardsTaken.size} / ${shards.length}`;
+    dom.landmarkCount.textContent = `${state.discovered.size} / ${ALL_LANDMARKS.length}`;
     const target = routeTarget(state, player.x, player.z);
     dom.targetName.textContent = target.name.toUpperCase();
     dom.targetDist.textContent = `${Math.round(target.distance)} m`;

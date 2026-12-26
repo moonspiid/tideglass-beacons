@@ -1,7 +1,7 @@
 // Real-input CDP playtest: movement, skiff boarding, beacon lighting, chart toggle.
 import { spawn } from 'node:child_process';
-const port = 8141;
-const debugPort = 9241;
+const port = 8161;
+const debugPort = 9261;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const root = new URL('..', import.meta.url).pathname;
 

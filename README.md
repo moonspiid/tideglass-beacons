@@ -4,17 +4,17 @@
 [![make.fun rank](https://make.fun/badge/best-open-world-game-20261224-0000/moonspiid/tideglass-beacons/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000)
 [![make.fun reward](https://make.fun/badge/best-open-world-game-20261224-0000/moonspiid/tideglass-beacons/reward.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000)
 
-An original offline open-world exploration game for desktop browsers. Six islands, nine stone causeways, five dark Tide Beacons and twelve recoverable tide shards form a compact world you can cross on foot or aboard a hover-skiff.
+An original offline open-world exploration game for desktop browsers. Six islands, nine stone causeways, 28 named landmarks, five dark Tide Beacons and 36 recoverable tide shards form a dense world you can cross on foot or aboard a hover-skiff.
 
-**One-sentence idea:** follow the amber cairn route across the Shattered Coast and relight all five Tide Beacons so the sea charts can be drawn again.
+**One-sentence idea:** follow the glowing amber route across 6 islands, discover 28 landmarks and relight all five Tide Beacons so the sea charts can be drawn again.
 
 ## Features
 
 - **Exact cartography:** the drawn chart and minimap use the very same analytic heightfield as the 3D terrain — coastline, contour bands, causeways, route, beacon status, shards and your live position always match the world.
-- **Five distinct landmark beacons:** Harbor Lighthouse, Lantern Crystal Spire, Ember Forge Caldera, Sky Observatory and Tideglass Temple, each with its own architecture, colour and activation beam.
+- **28 discoverable landmarks:** five great beacon towers (Lighthouse, Crystal Spire, Ember Forge, Sky Observatory, Tideglass Temple) plus 23 arches, watchtowers, windmills, standing-stone rings, hot springs, kilns and wrecks, with a live discovery counter. Harbor Lighthouse, Lantern Crystal Spire, Ember Forge Caldera, Sky Observatory and Tideglass Temple, each with its own architecture, colour and activation beam.
 - **Two ways to travel:** walk the islands and causeways (WASD, Shift to sprint) or press `V` to board the hover-skiff and glide freely over sea and land.
 - **Navigation with weight:** camera-relative movement, acceleration, shoreline collision, smooth follow camera with mouse-drag orbit, floating amber cairns and a live objective distance.
-- **Systems that reward exploring:** relight beacons with `E`, collect 12 tide shards, speak to the Harbor Keeper, track all 5 objectives and finish with a charted-coast celebration.
+- **Systems that reward exploring:** relight beacons with `E`, collect 36 tide shards, discover 28 named landmarks, speak to the Harbor Keeper, track all 5 objectives and finish with a charted-coast celebration.
 - **Procedural everything:** terrain, trees, rocks, villages, clouds, water texture and WebAudio wind/chimes are generated from fixed seeds; zero network requests.
 - **Deterministic build:** `main.ts` copies `game/` and `screenshots/` and writes `dossier.json` byte-for-byte reproducibly.
 

@@ -1,15 +1,17 @@
 // Pure quest-logic regression tests (no browser required): node --test tests/
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BEACONS, START } from '../game/src/config.js';
+import { BEACONS, LANDMARKS, START } from '../game/src/config.js';
 import {
   createQuestState,
   litCount,
   lightBeacon,
   collectNearbyShards,
+  discoverNearbyLandmarks,
   nearestUnlitBeacon,
   routeTarget,
   questHeader,
+  ALL_LANDMARKS,
 } from '../game/src/tasks.js';
 
 test('the five beacons start dark and the nearest guides the route', () => {
@@ -39,4 +41,13 @@ test('shards are collected once within reach', () => {
   assert.deepEqual(collectNearbyShards(q, positions, 10, 10), [0, 2]);
   assert.deepEqual(collectNearbyShards(q, positions, 10, 10), []);
   assert.equal(q.shardsTaken.size, 2);
+});
+
+test('28 landmarks are discoverable once and tracked in the quest header', () => {
+  const q = createQuestState();
+  assert.equal(ALL_LANDMARKS.length, 28);
+  const found = discoverNearbyLandmarks(q, LANDMARKS[0].x, LANDMARKS[0].z, 40);
+  assert.ok(found.length > 0);
+  assert.deepEqual(discoverNearbyLandmarks(q, LANDMARKS[0].x, LANDMARKS[0].z, 40), []);
+  assert.match(questHeader(q), /28 landmarks/);
 });

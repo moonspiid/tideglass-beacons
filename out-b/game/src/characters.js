@@ -1,6 +1,6 @@
 // Player explorer, hover-skiff vehicle, harbor keeper and collectible tide shards.
 import * as THREE from '../vendor/three.module.min.js';
-import { PALETTE, BEACONS, ROUTE } from './config.js';
+import { PALETTE, BEACONS, LANDMARKS, ROUTE, QUEST } from './config.js';
 import { heightAt } from './terrain.js';
 import { mulberry32 } from './random.js';
 
@@ -111,17 +111,17 @@ export function buildKeeper() {
 
 export function buildShards() {
   const rand = mulberry32(77123);
-  const mat = new THREE.MeshPhongMaterial({ color: 0x7df6ff, emissive: 0x3ad6e8, emissiveIntensity: 0.6, shininess: 110, flatShading: true });
+  const mat = new THREE.MeshPhongMaterial({ color: 0x7df6ff, emissive: 0x3ad6e8, emissiveIntensity: 0.65, shininess: 110, flatShading: true });
   const shards = [];
-  const anchors = [...BEACONS.map((b) => ({ x: b.x, z: b.z })), ...ROUTE.filter((_, i) => i % 2 === 0)];
-  for (let i = 0; i < 12; i++) {
+  const anchors = [...BEACONS, ...LANDMARKS, ...ROUTE.filter((_, i) => i % 2 === 0)];
+  for (let i = 0; i < QUEST.shard_count; i++) {
     const a = anchors[i % anchors.length];
     const ang = rand() * Math.PI * 2;
-    const dist = 18 + rand() * 32;
+    const dist = 14 + rand() * 26;
     const x = a.x + Math.cos(ang) * dist;
     const z = a.z + Math.sin(ang) * dist;
-    const y = Math.max(2.5, heightAt(x, z) + 3.4);
-    const mesh = new THREE.Mesh(new THREE.OctahedronGeometry(1.55, 0), mat);
+    const y = Math.max(2.5, heightAt(x, z) + 3.6);
+    const mesh = new THREE.Mesh(new THREE.OctahedronGeometry(1.65, 0), mat);
     mesh.position.set(x, y, z);
     shards.push({ mesh, x, z, y, taken: false });
   }

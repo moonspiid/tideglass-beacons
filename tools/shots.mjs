@@ -5,8 +5,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const port = 8137;
-const debugPort = 9237;
+const port = 8151;
+const debugPort = 9251;
 const outDir = join(root, 'screenshots');
 mkdirSync(outDir, { recursive: true });
 
